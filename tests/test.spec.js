@@ -1,0 +1,46 @@
+const {test}= require('@playwright/test');
+test('login',async({browser})=>{
+const context = await browser.newContext();
+const page = await context.newPage();
+await page.goto('https://www.facebook.com/');
+await page.waitForTimeout(2000);
+const username = page.locator("#email");
+username.fill("sundar");
+await page.waitForTimeout(2000);
+const password = page.locator('[name="pass"]');
+password.fill("priya@123");
+await page.waitForTimeout(2000);
+const button = page.locator("button");
+button.click();
+await page.waitForTimeout(15000);
+const link = page.getByText("Forgotten passw");
+link.click();
+await page.waitForTimeout(2000);
+const us = page.getByPlaceholder("Email address or phone number");
+us.fill("Priya");
+await page.waitForTimeout(2000);
+const textid = page.getByTestId("royal-email");
+textid.fill("Priya");
+await page.waitForTimeout(2000);
+const biriyani = page.getByAltText("restaurants curated for biryani");
+biriyani.click();
+await page.waitForTimeout(2000);
+const messenger = page.getByTitle("Take a look at Messenger");
+messenger.click();
+await page.waitForTimeout(4000);
+const csstagid = page.locator("input#email");
+csstagid.fill("Priya");
+await page.waitForTimeout(3000);
+const tagclass = page.locator("button._42ft");
+tagclass.click();
+await page.waitForTimeout(5000);
+const tagatt = page.locator('input[type="password"]');
+tagatt.fill("priya@123");
+await page.waitForTimeout(3000);
+const tagclsatt = page.locator('input.inputtext._55r1[id="pass"]');
+tagclsatt.fill("Priya")
+await page.waitForTimeout(3000);
+const cons = page.locator('input[type*="passwo"]');
+cons.fill("Priya123");
+await page.waitForTimeout(4000);
+})
